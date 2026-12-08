@@ -53,7 +53,7 @@ export default function Events() {
             <span className="conf-callout-sub">Undergraduate Research Technology Conference</span>
           </span>
           <span className="conf-callout-desc">
-            A one-day, student-run conference for undergraduate and high school researchers. Posters, paper talks and lightning talks.
+            A two-day, student-run conference for undergraduate and high school researchers, May 15–16, 2027, at Stanford’s Engineering Quad. Paper presentations, posters and lightning talks.
           </span>
           <span className="conf-callout-cta">About URTC &amp; interest list →</span>
         </a>
