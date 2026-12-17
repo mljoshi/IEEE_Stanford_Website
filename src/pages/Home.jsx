@@ -376,11 +376,10 @@ export default function Home() {
               Stanford IEEE <span>Student Branch</span>
             </h1>
             {nextEvent && (
-              <a href={nextEvent.href} target="_blank" rel="noreferrer" className="jr-pill">
-                <span className="jr-pill-dot" aria-hidden="true" />
-                <span className="jr-pill-when">{dateFmt.format(nextEvent.date)}</span>
+              <a href={nextEvent.href} target="_blank" rel="noreferrer" className="btn btn-secondary jr-next">
+                <span className="jr-next-when">{dateFmt.format(nextEvent.date)}</span>
                 <span>{nextEvent.title}</span>
-                <span aria-hidden="true">→</span>
+                <span className="jr-next-arrow" aria-hidden="true">→</span>
               </a>
             )}
           </section>
@@ -403,7 +402,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <Link to="/events" className="jr-link">All events →</Link>
+            <Link to="/events" className="text-link text-link--arrow">All events</Link>
           </section>
 
           <section ref={setPanel(2)} className="jr-panel" aria-label="Chapters">
@@ -426,10 +425,10 @@ export default function Home() {
               AI Compute Orchestration <em>S2S</em>
             </h2>
             <div className="jr-actions">
-              <a href={aiComputeMeta.lumaUrl} target="_blank" rel="noreferrer" className="jr-btn jr-btn--primary">
+              <a href={aiComputeMeta.lumaUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
                 Register
               </a>
-              <Link to={aiComputeMeta.path} className="jr-btn">Program</Link>
+              <Link to={aiComputeMeta.path} className="btn btn-secondary">Program</Link>
             </div>
           </section>
 
@@ -440,27 +439,27 @@ export default function Home() {
                 <li key={name}>{name}</li>
               ))}
             </ul>
-            <Link to="/events" className="jr-link">Event archive →</Link>
+            <Link to="/events" className="text-link text-link--arrow">Event archive</Link>
           </section>
 
           <section ref={setPanel(5)} className="jr-panel" aria-label="Speakers and sponsors">
             <h2 className="jr-h2">For speakers and sponsors</h2>
             <div className="jr-actions">
-              <a href={`mailto:${BRANCH_EMAIL}?subject=${encodeURIComponent('Speaking at Stanford IEEE')}`} className="jr-btn jr-btn--primary">
+              <a href={`mailto:${BRANCH_EMAIL}?subject=${encodeURIComponent('Speaking at Stanford IEEE')}`} className="btn btn-primary">
                 Email us
               </a>
-              <Link to="/team" className="jr-btn">Meet the officers</Link>
+              <Link to="/team" className="btn btn-secondary">Meet the officers</Link>
             </div>
           </section>
 
           <section ref={setPanel(6)} className="jr-panel" aria-label="Get involved">
             <h2 className="jr-h2 jr-h2--lg">Get involved</h2>
             <div className="jr-actions">
-              <a href={MAILING_LIST_URL} target="_blank" rel="noreferrer" className="jr-btn jr-btn--primary">
+              <a href={MAILING_LIST_URL} target="_blank" rel="noreferrer" className="btn btn-primary">
                 Mailing list
               </a>
-              <a href={branchCalendarUrl} target="_blank" rel="noreferrer" className="jr-btn">Luma ↗</a>
-              <Link to="/chapters" className="jr-btn">Chapters</Link>
+              <a href={branchCalendarUrl} target="_blank" rel="noreferrer" className="btn btn-secondary">Luma ↗</a>
+              <Link to="/chapters" className="btn btn-secondary">Chapters</Link>
             </div>
           </section>
         </div>
@@ -478,8 +477,7 @@ export default function Home() {
           <span className="jr-scalebar-line" style={{ width: SCALE_BAR_PX }} />
           <span ref={scaleRef} className="jr-scalebar-value">40 nm</span>
         </div>
-        <button ref={jumpRef} type="button" className="jr-jump" onClick={() => jumpTo(1)}>
-          <span className="jr-jump-dot" aria-hidden="true" />
+        <button ref={jumpRef} type="button" className="btn btn-secondary jr-jump" onClick={() => jumpTo(1)}>
           Upcoming events
         </button>
         <button ref={cueRef} type="button" className="jr-cue" onClick={() => jumpTo(1)} aria-label="Scroll down">
