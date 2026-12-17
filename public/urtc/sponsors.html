@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <script>/* cursor.js hides the arrow; doing it here, before the first paint, keeps it from flashing up after a click to another page */ if (matchMedia("(hover: hover) and (pointer: fine)").matches) document.documentElement.classList.add("has-cursor");</script>
+  <script src="intro.js?v=814889c"></script><!-- the opening (once per visit) and the page transitions; not deferred, so it can cover the first paint -->
   <title>Sponsors · Stanford URTC 2027</title>
   <meta name="description" content="Sponsor Stanford URTC 2027, a student-run undergraduate research technology conference at Stanford University on May 15–16, 2027: current sponsors, how sponsorship works and packages.">
   <link rel="canonical" href="https://web.stanford.edu/group/ieee/urtc/sponsors.html">
@@ -20,13 +24,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Space+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=dc7613d">
-  <script src="config.js?v=dc7613d" defer></script>
-  <script src="site.js?v=dc7613d" defer></script>
-  <script src="wire.js?v=dc7613d" defer></script>
-  <script src="page-hero.js?v=dc7613d" defer></script>
-  <script src="cursor.js?v=dc7613d" defer></script>
-  <script src="reveal.js?v=dc7613d" defer></script>
+  <link rel="stylesheet" href="style.css?v=814889c">
+  <script src="config.js?v=814889c" defer></script>
+  <script src="site.js?v=814889c" defer></script>
+  <script src="nav.js?v=814889c" defer></script>
+  <script src="wire.js?v=814889c" defer></script>
+  <script src="page-hero.js?v=814889c" defer></script>
+  <script src="cursor.js?v=814889c" defer></script>
+  <script src="reveal.js?v=814889c" defer></script>
 </head>
 <body>
   <a href="#main">Skip to content</a>
@@ -34,6 +39,8 @@
   <!-- HEADER (same on every page; put aria-current="page" on the active link) -->
   <header>
     <p><a href="index.html">Stanford URTC</a></p>
+    <!-- Phones: the links fold into a dropdown behind this button (site.js); without JS they simply show -->
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menu"><span></span></button>
     <nav aria-label="Main">
       <ul>
         <li><a href="about.html">About</a></li>
@@ -57,6 +64,27 @@
     </section>
     <section class="page-intro">
       <p>When you sponsor Stanford URTC, you help every part of the conference come together, and you meet the students doing engineering and technology research early on.</p>
+      <!-- The two-page packet; this page follows its wording. To update it, replace the file and keep the name. -->
+      <ul class="ctas">
+        <li><a class="btn btn-blue" href="files/stanford-urtc-2027-sponsorship-packet.pdf" type="application/pdf">Sponsorship packet (PDF)</a></li>
+      </ul>
+      <dl class="rows rows-3">
+        <div>
+          <dt>When</dt>
+          <dd><span class="event">May 15–16, 2027</span></dd>
+          <dd>Papers on Saturday, talks and posters on Sunday.</dd>
+        </div>
+        <div>
+          <dt>Where</dt>
+          <dd>Engineering Quad</dd>
+          <dd>Stanford University</dd>
+        </div>
+        <div>
+          <dt>Who comes</dt>
+          <dd>200</dd>
+          <dd>Undergraduate and high school researchers</dd>
+        </div>
+      </dl>
     </section>
 
     <!-- Same list as the Sponsors section in index.html; update both -->
@@ -67,81 +95,71 @@
       </div>
       <ul class="sponsor-wall">
         <!-- Logos live in images/sponsors/, each with its name in it (an <img class="sponsor-logo"> plus an sr-only name). -->
-        <li><span class="sponsor-name"><img class="sponsor-logo" src="images/sponsors/jane-street.svg" alt="" width="104" height="41"><span class="sr-only">Jane Street</span></span></li>
-        <li><span class="sponsor-name"><img class="sponsor-logo" src="images/sponsors/mathworks.svg" alt="" width="167" height="34"><span class="sr-only">MathWorks</span></span></li>
-        <li><span class="sponsor-name"><img class="sponsor-logo" src="images/sponsors/pcbway.webp" alt="" width="371" height="108"><span class="sr-only">PCBWay</span></span></li>
-        <li><span class="sponsor-name"><img class="sponsor-logo is-tall" src="images/sponsors/circuitmess.webp" alt="" width="657" height="181"><span class="sr-only">CircuitMess</span></span></li>
-        <li><span class="sponsor-name"><img class="sponsor-logo" src="images/sponsors/tender-greens.webp" alt="" width="1200" height="300"><span class="sr-only">Tender Greens</span></span></li>
-        <li><span class="sponsor-name"><img class="sponsor-logo is-badge" src="images/sponsors/asian-box.webp" alt="" width="273" height="256"><span class="sr-only">Asian Box</span></span></li>
+        <li><a class="sponsor-name" href="https://www.apple.com/" target="_blank" rel="noopener"><img class="sponsor-logo is-tall" src="images/sponsors/apple.svg" alt="" width="24" height="24"><span class="sr-only">Apple (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.janestreet.com/" target="_blank" rel="noopener"><img class="sponsor-logo" src="images/sponsors/jane-street.svg" alt="" width="104" height="41"><span class="sr-only">Jane Street (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.mathworks.com/" target="_blank" rel="noopener"><img class="sponsor-logo" src="images/sponsors/mathworks.svg" alt="" width="167" height="34"><span class="sr-only">MathWorks (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.pcbway.com/" target="_blank" rel="noopener"><img class="sponsor-logo" src="images/sponsors/pcbway.webp" alt="" width="371" height="108"><span class="sr-only">PCBWay (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://circuitmess.com/" target="_blank" rel="noopener"><img class="sponsor-logo is-tall" src="images/sponsors/circuitmess.webp" alt="" width="657" height="181"><span class="sr-only">CircuitMess (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.fourseasons.com/siliconvalley/" target="_blank" rel="noopener"><img class="sponsor-logo is-stack" src="images/sponsors/four-seasons.svg" alt="" width="221" height="103"><span class="sr-only">Four Seasons Hotel Silicon Valley (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://radiatehospitality.com/" target="_blank" rel="noopener"><img class="sponsor-logo is-stack" src="images/sponsors/radiate.svg" alt="" width="481" height="164"><span class="sr-only">Radiate Hospitality (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.vervecoffee.com/" target="_blank" rel="noopener"><img class="sponsor-logo" src="images/sponsors/verve.svg" alt="" width="186" height="40"><span class="sr-only">Verve Coffee Roasters (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.tendergreens.com/" target="_blank" rel="noopener"><img class="sponsor-logo" src="images/sponsors/tender-greens.webp" alt="" width="1200" height="300"><span class="sr-only">Tender Greens (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.asianbox.com/" target="_blank" rel="noopener"><img class="sponsor-logo is-badge" src="images/sponsors/asian-box.webp" alt="" width="273" height="256"><span class="sr-only">Asian Box (opens in a new tab)</span></a></li>
       </ul>
     </section>
 
+    <!-- The wording below follows the two-page sponsorship packet (Stanford URTC 2027 Sponsorship Proposal); keep the two in step. -->
     <section aria-labelledby="how-title">
       <h2 id="how-title">How sponsorship works</h2>
-      <p>Simple, and in kind.</p>
-      <ol>
-        <li><h3>Pick a package</h3><p>Choose one, or combine several. Each package covers one specific cost.</p></li>
-        <li><h3>Talk with our chairs</h3><p>A 15-minute call with Yujun Amy Ge, Conference Chair, or Andrew Winkel, Finance Chair.</p></li>
-        <li><h3>Cover the cost in kind</h3><p>You pay the vendor directly or ship the goods. We can't accept cash or donations.</p></li>
+      <ol class="sp-steps">
+        <li><h3>Pick a package</h3><p>Choose one or more. Each package covers one specific cost.</p></li>
+        <li><h3>Talk to us</h3><p>If you'd like, book a 15-minute call with one of our chairs.</p></li>
+        <li><h3>Cover it directly</h3><p>You pay the vendor or ship the goods. We can't accept cash or donations.</p></li>
       </ol>
     </section>
 
     <section aria-labelledby="packages-title">
-      <h2 id="packages-title">Packages</h2>
-      <p>Pick one package or combine several. Values are approximate costs of the item.</p>
-      <ul>
-        <li>
-          <h3>Lunch</h3>
-          <p>About $2,700</p>
-          <p><strong>You cover:</strong> Lunch for about 150 attendees.</p>
-          <p><strong>You get:</strong> Signage at the lunch table, plus logo and thanks by name.</p>
-        </li>
-        <li>
-          <h3>Breakfast &amp; coffee breaks</h3>
-          <p>About $5,000</p>
-          <p><strong>You cover:</strong> Morning breakfast and coffee for conference breaks.</p>
-          <p><strong>You get:</strong> Signage at the coffee station, plus logo and thanks by name.</p>
-        </li>
-        <li>
-          <h3>Conference shirts</h3>
-          <p>About $2,000</p>
-          <p><strong>You cover:</strong> Shirts for attendees.</p>
-          <p><strong>You get:</strong> Your logo on the shirt, plus logo and thanks by name.</p>
-        </li>
-        <li>
-          <h3>Bags &amp; swag</h3>
-          <p>About $2,000</p>
-          <p><strong>You cover:</strong> Attendee bags and swag items.</p>
-          <p><strong>You get:</strong> Your branding on items every attendee takes home, plus logo and thanks by name.</p>
-        </li>
-        <li>
-          <h3>Awards &amp; prizes</h3>
-          <p>$1,000 or more</p>
-          <p><strong>You cover:</strong> A named award with hardware, cloud credits or other prizes.</p>
-          <p><strong>You get:</strong> The award announced with your name at the ceremony, plus logo and thanks by name.</p>
-        </li>
-        <li>
-          <h3>Printing, signs &amp; poster boards</h3>
-          <p>About $2,000</p>
-          <p><strong>You cover:</strong> Printing, signs and poster boards.</p>
-          <p><strong>You get:</strong> Your name on signage and poster boards seen at the poster sessions, plus logo and thanks by name.</p>
-        </li>
+      <h2 id="packages-title">Sponsorship areas</h2>
+      <p>Pick one or combine several. Prices are rough costs of each item.</p>
+      <ul class="sp-areas">
+        <li><h3>Lunch</h3><p class="sp-price">$2,700 <span>approx.</span></p><p>Lunch on conference day.</p></li>
+        <li><h3>Breakfast &amp; coffee breaks</h3><p class="sp-price">$5,000 <span>approx.</span></p><p>Breakfast and coffee breaks.</p></li>
+        <li><h3>Conference shirts</h3><p class="sp-price">$2,000 <span>approx.</span></p><p>Shirts for attendees.</p></li>
+        <li><h3>Bags &amp; swag</h3><p class="sp-price">$2,000 <span>approx.</span></p><p>Attendee bags and swag items.</p></li>
+        <li><h3>Awards &amp; prizes</h3><p class="sp-price">$1,000 <span>or more</span></p><p>Prizes for the overall winners, such as hardware or cloud credits.</p></li>
+        <li><h3>Printing, signs &amp; poster boards</h3><p class="sp-price">$2,000 <span>approx.</span></p><p>Printing for signs and poster boards.</p></li>
       </ul>
-      <h3>Every package includes</h3>
-      <p>Your logo on the website and in the printed program, thanks by name on stage, and signage where your item shows up. Larger packages may include a sponsor table, which we can discuss on a call.</p>
+      <h3 class="sp-sub">Every sponsor gets</h3>
+      <ul class="sp-perks">
+        <li><h4>Signage</h4><p>Your logo on signs at the event.</p></li>
+        <li><h4>T-shirts</h4><p>Your logo on the conference shirt.</p></li>
+        <li><h4>Website</h4><p>Your logo on our website.</p></li>
+        <li><h4>Presentations</h4><p>On our slides, and thanked at the awards.</p></li>
+        <li><h4>Social media</h4><p>Thanked on our social channels.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="why-title">
+      <h2 id="why-title">Why sponsor</h2>
+      <ul class="sp-why">
+        <li><h3>Meet future hires</h3><p>200 students presenting their own research. Presenters can opt in to a résumé book shared with sponsors.</p></li>
+        <li><h3>Back student research</h3><p>Stanford URTC wouldn't be possible without sponsors. Your support helps first-time researchers present and publish their work.</p></li>
+      </ul>
     </section>
 
     <section aria-labelledby="talk-title">
-      <h2 id="talk-title">Let's talk</h2>
-      <p>Reach out to set up a call. If you were hoping to give a check or donation, thank you. We can't accept cash, but we'd love to match you with a package instead.</p>
-      <dl>
-        <dt>Conference Chair</dt><dd>Yujun Amy Ge</dd>
-        <dt>Finance Chair</dt><dd>Andrew Winkel</dd>
+      <h2 id="talk-title">Get in touch</h2>
+      <dl class="sp-chairs">
+        <div><dt>Conference Chair</dt><dd>Yujun Amy Ge</dd></div>
+        <div><dt>Finance Chair</dt><dd>Andrew Winkel</dd></div>
       </dl>
+      <p>To become a sponsor, email stanfordurtc@gmail.com. Any of our chairs can take a call.</p>
+      <p>If you were thinking of a check or donation, thank you, but we can't take cash. We'd be glad to match you with a package instead.</p>
       <ul class="ctas">
         <li><a class="btn btn-blue" href="mailto:stanfordurtc@gmail.com?subject=Stanford%20URTC%20sponsorship">Email stanfordurtc@gmail.com</a></li>
+        <li><a class="btn btn-ghost" href="files/stanford-urtc-2027-sponsorship-packet.pdf" type="application/pdf">Sponsorship packet (PDF)</a></li>
       </ul>
-      <p>Stanford URTC 2027 is a student-run event. Sponsorship does not imply endorsement by Stanford University.</p>
+      <p class="sp-note">Sponsorship does not imply endorsement by Stanford University.</p>
     </section>
   </main>
 
@@ -159,8 +177,9 @@
       <li><a href="sponsors.html">Sponsors</a></li>
       <li><a href="volunteer.html">Volunteer</a></li>
       <li><a href="contact.html">Contact</a></li>
+      <li><a href="https://www.instagram.com/stanfordurtc/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
     </ul>
-    <p>Stanford URTC, the Stanford Undergraduate Research Technology Conference, is a student-run conference and an official IEEE and Stanford event. Inspired by <a href="https://urtc.mit.edu" rel="noopener">MIT URTC</a>, though not affiliated with MIT.</p>
+    <p class="fine">Stanford URTC, the Stanford Undergraduate Research Technology Conference, is a student-run conference and an official IEEE and Stanford event. Inspired by <a href="https://urtc.mit.edu" rel="noopener">MIT URTC</a>, though not affiliated with MIT.</p>
     <p>© <span data-year>2026</span> Stanford URTC</p>
     <!-- the footer's land: rolling hills drawn as a wireframe (wire.js) -->
     <div class="footer-land" aria-hidden="true">

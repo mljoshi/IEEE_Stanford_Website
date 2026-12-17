@@ -3,17 +3,17 @@
    the same landscape as the baked images, with a slow swell rolling through the wireframe. Particles orbit along
    the planet's ring, hidden behind the planet and behind the far peaks.
    The canvases take the images' classes, so the CSS scroll parallax moves them exactly as it moved the images; each
-   image is hidden only once its canvas has drawn. Phones (720px and narrower) and "reduce motion" keep the still
+   image is hidden only once its canvas has drawn. "Reduce motion" keeps the still
    images. It runs at 30 fps and pauses while the hero is off screen or the tab is hidden. */
 (function () {
   "use strict";
   var pin = document.querySelector(".hero-pin");
   if (!pin || !window.fetch || !window.IntersectionObserver) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 720px)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var DPR = Math.min(1.5, window.devicePixelRatio || 1);
   var FRAME = 1000 / 30;
-  var SWELL = 0.0055;   // how far the land rises and falls, as a fraction of depth (a few viewBox units on screen)
+  var SWELL = matchMedia("(max-width: 720px)").matches ? 0.012 : 0.0055;   // how far the land rises and falls, as a fraction of depth (a few viewBox units on screen; more on phones, where the hero is small and isn't pinned)
 
   fetch("images/mtn-mesh.json").then(function (r) { return r.json(); }).then(start, function () {});
 
@@ -163,11 +163,12 @@
     var w = 0;
 
     function size() {
-      var m = cover(pin.clientWidth, pin.clientHeight, V);
+      // the back image's own box (on phones it's shorter than the hero and set a little low, so more of the land shows)
+      var ox = back.offsetLeft, oy = back.offsetTop, m = cover(back.offsetWidth, back.offsetHeight, V);
       w = 2 * hw * m.s;
       var hgt = 2 * hh * m.s;
-      cv.style.left = m.x + bx * m.s + "px";
-      cv.style.top = m.y + by * m.s + "px";
+      cv.style.left = ox + m.x + bx * m.s + "px";
+      cv.style.top = oy + m.y + by * m.s + "px";
       cv.style.width = w + "px";
       cv.style.height = hgt + "px";
       cv.width = Math.round(w * DPR);

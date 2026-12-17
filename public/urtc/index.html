@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <script>/* cursor.js hides the arrow; doing it here, before the first paint, keeps it from flashing up after a click to another page */ if (matchMedia("(hover: hover) and (pointer: fine)").matches) document.documentElement.classList.add("has-cursor");</script>
+  <script src="intro.js?v=814889c"></script><!-- the opening (once per visit) and the page transitions; not deferred, so it can cover the first paint -->
   <title>Stanford URTC 2027 · Explore the Frontiers of Undergraduate Research</title>
   <meta name="description" content="Stanford URTC 2027 is the Stanford Undergraduate Research Technology Conference, a student-run conference at Stanford University on May 15–16, 2027, where undergraduate and high school researchers present engineering and technology research as papers, posters and lightning talks.">
   <link rel="canonical" href="https://web.stanford.edu/group/ieee/urtc/">
@@ -28,7 +32,9 @@
         "alternateName": "Stanford Undergraduate Research Technology Conference",
         "description": "A student-run research conference and an official IEEE and Stanford event. Inspired by MIT URTC, though not affiliated with MIT.",
         "url": "https://web.stanford.edu/group/ieee/urtc/",
-        "email": "stanfordurtc@gmail.com"
+        "logo": "https://web.stanford.edu/group/ieee/urtc/images/logo-mark.png",
+        "email": "stanfordurtc@gmail.com",
+        "sameAs": ["https://www.instagram.com/stanfordurtc/"]
       },
       {
         "@type": "WebSite",
@@ -44,7 +50,7 @@
         "@id": "https://web.stanford.edu/group/ieee/urtc/#event",
         "name": "Stanford URTC 2027",
         "alternateName": "Stanford Undergraduate Research Technology Conference 2027",
-        "description": "A student-run conference where undergraduate and high school researchers present engineering and technology research as papers, posters and lightning talks, across five tracks: Alignment; Science & Society; Machine Learning; Robotics; and Infrastructure. Theme: Frontiers. Presentations take place in person; about 50 attendees can join virtually.",
+        "description": "A student-run conference where undergraduate and high school researchers present engineering and technology research as papers, posters and lightning talks, across six tracks: Alignment; Science & Society; Machine Learning; Robotics; Compute; and Infrastructure. Theme: Frontiers. Presentations take place in person; about 50 attendees can join virtually.",
         "startDate": "2027-05-15T07:30:00-07:00",
         "endDate": "2027-05-16T14:00:00-07:00",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -75,16 +81,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Space+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=dc7613d">
-  <script src="config.js?v=dc7613d" defer></script>
-  <script src="site.js?v=dc7613d" defer></script>
-  <script src="cursor.js?v=dc7613d" defer></script>
-  <script src="reveal.js?v=dc7613d" defer></script>
-  <script src="ascii.js?v=dc7613d" defer></script>
-  <script src="wire.js?v=dc7613d" defer></script>
-  <script src="hero-mesh.js?v=dc7613d" defer></script>
-  <script src="tracks.js?v=dc7613d" defer></script>
-  <script src="trail.js?v=dc7613d" defer></script>
+  <link rel="stylesheet" href="style.css?v=814889c">
+  <script src="config.js?v=814889c" defer></script>
+  <script src="site.js?v=814889c" defer></script>
+  <script src="nav.js?v=814889c" defer></script>
+  <script src="cursor.js?v=814889c" defer></script>
+  <script src="reveal.js?v=814889c" defer></script>
+  <script src="ascii.js?v=814889c" defer></script>
+  <script src="wire.js?v=814889c" defer></script>
+  <script src="hero-mesh.js?v=814889c" defer></script>
+  <script src="tracks.js?v=814889c" defer></script>
+  <script src="trail.js?v=814889c" defer></script>
 </head>
 <body class="home">
   <a href="#main">Skip to content</a>
@@ -92,6 +99,8 @@
   <!-- HEADER (same on every page; put aria-current="page" on the active link) -->
   <header>
     <p><a href="index.html">Stanford URTC</a></p>
+    <!-- Phones: the links fold into a dropdown behind this button (site.js); without JS they simply show -->
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menu"><span></span></button>
     <nav aria-label="Main">
       <ul>
         <li><a href="about.html">About</a></li>
@@ -114,7 +123,7 @@
         <img class="layer layer-back" src="images/mtn-back.webp" alt="" width="2880" height="1200" fetchpriority="high">
         <div class="hero-title">
           <p class="sub">Undergraduate Research Technology Conference · Theme: Frontiers</p>
-          <h1 id="hero-title"><span>Stanford</span> <span>URTC <span class="yr">2027</span></span></h1>
+          <h1 id="hero-title" data-copy="Stanford URTC 2027"><span>Stanford</span> <span>URTC <span class="yr">2027</span></span></h1>
         </div>
         <img class="layer layer-mid" src="images/mtn-mid.webp" alt="" width="2880" height="1200" fetchpriority="high">
         <img class="layer layer-near" src="images/mtn-near.webp" alt="" width="2880" height="1200" fetchpriority="high">
@@ -136,7 +145,7 @@
         </div>
       </div>
     </section>
-    <section id="big-picture" data-hscroll="1" aria-labelledby="big-picture-title">
+    <section id="big-picture" data-hscroll=".65" aria-labelledby="big-picture-title">
       <!-- One sentence read sideways: tracks.js pins this frame and slides the strip as you scroll (the plain list without it).
            Each number "shouts" as it reaches the middle of the screen: full size and bright, its neighbours smaller and dimmer
            (tracks.js sets --f on each item). The sunset through the Main Quad's arch closes the strip. -->
@@ -150,7 +159,7 @@
             <li><strong>2</strong> <span class="say">days at Stanford University for</span></li>
             <li><strong>200</strong> <span class="say">talented undergraduate and mentored high school researchers to share their work through</span></li>
             <li><strong>3</strong> <span class="say">formats across</span></li>
-            <li><strong>5</strong> <span class="say">core research tracks.</span></li>
+            <li><strong>6</strong> <span class="say">core research tracks.</span></li>
           </ul>
           <figure class="glance-photo"><img src="images/stanford-arch.webp" alt="Sunset seen through an arch of Stanford's Main Quad, with palm trees lining the walk" width="900" height="1260" loading="lazy" decoding="async"></figure>
         </div>
@@ -165,12 +174,16 @@
       </div>
       <ul class="sponsor-wall">
         <!-- Logos live in images/sponsors/, each with its name in it (an <img class="sponsor-logo"> plus an sr-only name). -->
-        <li><span class="sponsor-name"><img class="sponsor-logo" src="images/sponsors/jane-street.svg" alt="" width="104" height="41" loading="lazy" decoding="async"><span class="sr-only">Jane Street</span></span></li>
-        <li><span class="sponsor-name"><img class="sponsor-logo" src="images/sponsors/mathworks.svg" alt="" width="167" height="34" loading="lazy" decoding="async"><span class="sr-only">MathWorks</span></span></li>
-        <li><span class="sponsor-name"><img class="sponsor-logo" src="images/sponsors/pcbway.webp" alt="" width="371" height="108" loading="lazy" decoding="async"><span class="sr-only">PCBWay</span></span></li>
-        <li><span class="sponsor-name"><img class="sponsor-logo is-tall" src="images/sponsors/circuitmess.webp" alt="" width="657" height="181" loading="lazy" decoding="async"><span class="sr-only">CircuitMess</span></span></li>
-        <li><span class="sponsor-name"><img class="sponsor-logo" src="images/sponsors/tender-greens.webp" alt="" width="1200" height="300" loading="lazy" decoding="async"><span class="sr-only">Tender Greens</span></span></li>
-        <li><span class="sponsor-name"><img class="sponsor-logo is-badge" src="images/sponsors/asian-box.webp" alt="" width="273" height="256" loading="lazy" decoding="async"><span class="sr-only">Asian Box</span></span></li>
+        <li><a class="sponsor-name" href="https://www.apple.com/" target="_blank" rel="noopener"><img class="sponsor-logo is-tall" src="images/sponsors/apple.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="sr-only">Apple (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.janestreet.com/" target="_blank" rel="noopener"><img class="sponsor-logo" src="images/sponsors/jane-street.svg" alt="" width="104" height="41" loading="lazy" decoding="async"><span class="sr-only">Jane Street (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.mathworks.com/" target="_blank" rel="noopener"><img class="sponsor-logo" src="images/sponsors/mathworks.svg" alt="" width="167" height="34" loading="lazy" decoding="async"><span class="sr-only">MathWorks (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.pcbway.com/" target="_blank" rel="noopener"><img class="sponsor-logo" src="images/sponsors/pcbway.webp" alt="" width="371" height="108" loading="lazy" decoding="async"><span class="sr-only">PCBWay (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://circuitmess.com/" target="_blank" rel="noopener"><img class="sponsor-logo is-tall" src="images/sponsors/circuitmess.webp" alt="" width="657" height="181" loading="lazy" decoding="async"><span class="sr-only">CircuitMess (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.fourseasons.com/siliconvalley/" target="_blank" rel="noopener"><img class="sponsor-logo is-stack" src="images/sponsors/four-seasons.svg" alt="" width="221" height="103" loading="lazy" decoding="async"><span class="sr-only">Four Seasons Hotel Silicon Valley (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://radiatehospitality.com/" target="_blank" rel="noopener"><img class="sponsor-logo is-stack" src="images/sponsors/radiate.svg" alt="" width="481" height="164" loading="lazy" decoding="async"><span class="sr-only">Radiate Hospitality (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.vervecoffee.com/" target="_blank" rel="noopener"><img class="sponsor-logo" src="images/sponsors/verve.svg" alt="" width="186" height="40" loading="lazy" decoding="async"><span class="sr-only">Verve Coffee Roasters (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.tendergreens.com/" target="_blank" rel="noopener"><img class="sponsor-logo" src="images/sponsors/tender-greens.webp" alt="" width="1200" height="300" loading="lazy" decoding="async"><span class="sr-only">Tender Greens (opens in a new tab)</span></a></li>
+        <li><a class="sponsor-name" href="https://www.asianbox.com/" target="_blank" rel="noopener"><img class="sponsor-logo is-badge" src="images/sponsors/asian-box.webp" alt="" width="273" height="256" loading="lazy" decoding="async"><span class="sr-only">Asian Box (opens in a new tab)</span></a></li>
       </ul>
       <p class="sec-cta"><a class="btn btn-blue" href="sponsors.html">Sponsor Stanford URTC</a></p>
     </section>
@@ -240,6 +253,20 @@
       </ul>
     </section>
 
+    <!-- SPEAKERS: a placeholder until the keynote speakers are announced; replace the cards with the real speakers then
+         (a photo, name, title and affiliation each). -->
+    <section id="speakers" aria-labelledby="speakers-title">
+      <div class="sec-head">
+        <h2 id="speakers-title">Speakers</h2>
+        <p>We have some big names lined up. Our keynote speakers will be announced soon.</p>
+      </div>
+      <ul class="speakers">
+        <li><p class="tile-label">Keynote speaker</p><h3><span class="tbc">TBA</span></h3></li>
+        <li><p class="tile-label">Keynote speaker</p><h3><span class="tbc">TBA</span></h3></li>
+        <li><p class="tile-label">Keynote speaker</p><h3><span class="tbc">TBA</span></h3></li>
+      </ul>
+    </section>
+
     <!-- TRACKS. submit.html links to each track's id (index.html#track-a and so on).
          Track names are kept in step with submit.html. -->
     <section id="tracks" data-hscroll aria-labelledby="tracks-title">
@@ -249,7 +276,7 @@
         <div class="tracks-strip">
           <div class="sec-head tracks-intro">
             <h2 id="tracks-title">Tracks</h2>
-            <p>Every submission joins one of five core tracks.</p>
+            <p>Every submission joins one of six core tracks.</p>
           </div>
           <ul class="tracks">
             <li id="track-a">
@@ -296,14 +323,25 @@
                 </div>
               </div>
             </li>
-            <li id="track-e">
+            <li id="track-f">
               <div class="track-page">
                 <svg class="track-ico" viewBox="0 0 48 48" aria-hidden="true"><rect pathLength="100" x="14" y="14" width="20" height="20" rx="2"/><line pathLength="100" x1="19" y1="8" x2="19" y2="14"/><line pathLength="100" x1="19" y1="34" x2="19" y2="40"/><line pathLength="100" x1="8" y1="19" x2="14" y2="19"/><line pathLength="100" x1="34" y1="19" x2="40" y2="19"/><line pathLength="100" x1="24" y1="8" x2="24" y2="14"/><line pathLength="100" x1="24" y1="34" x2="24" y2="40"/><line pathLength="100" x1="8" y1="24" x2="14" y2="24"/><line pathLength="100" x1="34" y1="24" x2="40" y2="24"/><line pathLength="100" x1="29" y1="8" x2="29" y2="14"/><line pathLength="100" x1="29" y1="34" x2="29" y2="40"/><line pathLength="100" x1="8" y1="29" x2="14" y2="29"/><line pathLength="100" x1="34" y1="29" x2="40" y2="29"/><rect class="hi" pathLength="100" x="20" y="20" width="8" height="8" rx="1"/></svg>
+                <h3>Compute</h3>
+                <div class="track-more">
+                  <p class="track-why">Every leap in software rides on the chips and circuits underneath. If you're designing faster, leaner silicon, we want to see it.</p>
+                  <p class="track-label">Possible research areas</p>
+                  <p>Chips and computer architecture, accelerators, circuits, embedded systems, signal processing and RF engineering</p>
+                </div>
+              </div>
+            </li>
+            <li id="track-e">
+              <div class="track-page">
+                <svg class="track-ico" viewBox="0 0 48 48" aria-hidden="true"><rect pathLength="100" x="10" y="8" width="28" height="9" rx="2"/><rect pathLength="100" x="10" y="19.5" width="28" height="9" rx="2"/><rect pathLength="100" x="10" y="31" width="28" height="9" rx="2"/><line pathLength="100" x1="15" y1="12.5" x2="23" y2="12.5"/><line pathLength="100" x1="15" y1="24" x2="23" y2="24"/><line pathLength="100" x1="15" y1="35.5" x2="23" y2="35.5"/><circle class="dot hi" pathLength="100" cx="32.5" cy="12.5" r="1.6"/><circle class="dot hi" pathLength="100" cx="32.5" cy="24" r="1.6"/><circle class="dot hi" pathLength="100" cx="32.5" cy="35.5" r="1.6"/></svg>
                 <h3>Infrastructure</h3>
                 <div class="track-more">
-                  <p class="track-why">Every leap in software rides on the chips and circuits underneath and on systems that have to stay up, scale and resist attack, from cloud infrastructure to the devices in our homes. If you're designing faster, leaner silicon or making systems tougher and harder to break, we want to see it.</p>
+                  <p class="track-why">Software depends on systems that have to stay up, scale and resist attack, from cloud infrastructure to the devices in our homes. If you're making systems tougher and harder to break, we want to see it.</p>
                   <p class="track-label">Possible research areas</p>
-                  <p>Cloud, distributed systems, privacy, security, networks, cryptography, chips and computer architecture, accelerators, circuits, embedded systems, signal processing, RF engineering and IoT</p>
+                  <p>Cloud, distributed systems, privacy, security, networks, cryptography and IoT</p>
                 </div>
               </div>
             </li>
@@ -354,8 +392,10 @@
       <li><a href="sponsors.html">Sponsors</a></li>
       <li><a href="volunteer.html">Volunteer</a></li>
       <li><a href="contact.html">Contact</a></li>
+      <li><a href="https://www.instagram.com/stanfordurtc/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
     </ul>
-    <p>Stanford URTC, the Stanford Undergraduate Research Technology Conference, is a student-run conference and an official IEEE and Stanford event. Inspired by <a href="https://urtc.mit.edu" rel="noopener">MIT URTC</a>, though not affiliated with MIT. Photos via Wikimedia Commons: DARPA, Donald E. Davis / NASA Ames, NASA, the U.S. Department of Energy, the U.S. National Archives and Eadweard Muybridge (public domain); Daderot (CC0); Dicklyon and G1malitm (CC BY-SA 4.0); Christian Heilmann, Don DeBold, Ik T and Michael Hicks (CC BY 2.0); Mark Shwartz / Stanford Precourt Institute (CC BY 3.0); T. Lange / SLAC (CC BY 4.0).</p>
+    <p class="fine">Stanford URTC, the Stanford Undergraduate Research Technology Conference, is a student-run conference and an official IEEE and Stanford event. Inspired by <a href="https://urtc.mit.edu" rel="noopener">MIT URTC</a>, though not affiliated with MIT.</p>
+    <p class="fine credits">Photos via Wikimedia Commons: DARPA, Donald E. Davis / NASA Ames, NASA, the U.S. Department of Energy, the U.S. National Archives and Eadweard Muybridge (public domain); Daderot (CC0); Dicklyon and G1malitm (CC BY-SA 4.0); Christian Heilmann, Don DeBold, Ik T and Michael Hicks (CC BY 2.0); Mark Shwartz / Stanford Precourt Institute (CC BY 3.0); T. Lange / SLAC (CC BY 4.0).</p>
     <p>© <span data-year>2026</span> Stanford URTC</p>
     <!-- the footer's land: rolling hills drawn as a wireframe (wire.js) -->
     <div class="footer-land" aria-hidden="true">
