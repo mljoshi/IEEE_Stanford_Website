@@ -5,7 +5,8 @@ import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-const HOST = 'rice.stanford.edu'
+// Override with the DEPLOY_HOST env var (e.g. myth.stanford.edu) if rice is unreachable
+const HOST = process.env.DEPLOY_HOST?.trim() || 'rice.stanford.edu'
 const REMOTE_DIR = '/afs/ir/group/ieee/WWW'
 
 // SUNetID from `npm run deploy -- <sunetid>` or the SUNET env var
