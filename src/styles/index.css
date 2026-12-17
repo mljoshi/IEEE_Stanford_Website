@@ -1990,6 +1990,8 @@ details[open] .year-body {
 
 @media (prefers-reduced-motion: reduce) {
   .jr-cue { animation: none; }
+  /* Home.jsx sets panel opacity in one step here; let it crossfade (FADE_MS) */
+  .jr-panel { transition: opacity 0.4s var(--ease), visibility 0.4s; }
 }
 
 /* ── New here ── */

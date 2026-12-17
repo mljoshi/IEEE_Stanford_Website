@@ -15,6 +15,7 @@ import { SCENES, BG, textures, formatLength } from '../lib/journeyScenes'
 const N = SCENES.length
 const FLIGHT_MS = 1400 // one scale to the next
 const EXTRA_MS = 350 // added per extra scale when jumping several at once
+const FADE_MS = 400 // with reduced motion, scenes crossfade instead of zooming (keep in step with .jr-panel's transition)
 const WHEEL_STEP = 24 // wheel delta that counts as a deliberate scroll
 const WHEEL_QUIET_MS = 200 // a gesture ends once the wheel (and trackpad momentum) goes quiet
 const SWIPE_PX = 40
@@ -107,6 +108,9 @@ export default function Home() {
     let from = 0
     let to = 0
     let flight = null
+    // Reduced motion: the camera cuts to the new scene and the old frame fades out on top
+    let fade = null
+    const fadeBuf = still ? document.createElement('canvas') : null
     let t0 = 0
     let last = performance.now()
     let raf
@@ -124,12 +128,16 @@ export default function Home() {
 
     function go(i) {
       const next = Math.max(0, Math.min(N - 1, i))
-      if (next === to || flight) return
+      if (next === to || flight || fade) return
       from = to
       to = next
       if (still) {
+        fadeBuf.width = canvas.width
+        fadeBuf.height = canvas.height
+        fadeBuf.getContext('2d').drawImage(canvas, 0, 0)
         u = to
         from = to
+        fade = { start: performance.now(), p: 0 }
         return
       }
       const dur = FLIGHT_MS + EXTRA_MS * (Math.abs(to - from) - 1)
@@ -230,12 +238,19 @@ export default function Home() {
         ctx.globalAlpha = 1
       }
 
+      if (fade) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+        ctx.globalAlpha = 1 - easeInOut(fade.p)
+        ctx.drawImage(fadeBuf, 0, 0, canvas.width, canvas.height)
+        ctx.globalAlpha = 1
+      }
+
       // Overlays, rail and scale bar follow the same scroll position
       panelRefs.current.forEach((el, i) => {
         if (!el) return
         const a = textAlpha(i, u, from, to)
         el.style.opacity = a.toFixed(3)
-        el.style.transform = `translate3d(0, ${((1 - a) * 18).toFixed(1)}px, 0)`
+        el.style.transform = `translate3d(0, ${((1 - a) * (still ? 0 : 18)).toFixed(1)}px, 0)`
         el.style.visibility = a < 0.02 ? 'hidden' : 'visible'
         el.style.pointerEvents = a > 0.6 ? 'auto' : 'none'
       })
@@ -274,8 +289,12 @@ export default function Home() {
           flight = null
         }
       }
+      if (fade) {
+        fade.p = Math.min(1, (now - fade.start) / FADE_MS)
+        if (fade.p === 1) fade = null
+      }
       if (!visible) return
-      if (!flight && now - lastDraw < 1000 / IDLE_FPS - 2) return
+      if (!flight && !fade && now - lastDraw < 1000 / IDLE_FPS - 2) return
       lastDraw = now
       draw()
     }
@@ -294,7 +313,7 @@ export default function Home() {
         wheelAcc = 0
       }, WHEEL_QUIET_MS)
       if (wheelBusy) return
-      if (flight) {
+      if (flight || fade) {
         wheelBusy = true
         return
       }
